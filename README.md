@@ -55,6 +55,37 @@ Java 21、Maven、Gson、GitHub REST API。
 
 仅将已实现的代码标记为完成；部署、数据库、定时任务和 AI 摘要仍在计划中。
 
+## PostgreSQL 初始化
+
+本项目使用 PostgreSQL。运行 Java 程序前，需要创建数据库并初始化表。
+
+连接 PostgreSQL 后执行：
+
+```sql
+CREATE DATABASE release_brief;
+```
+
+切换到项目数据库：
+
+```text
+\c release_brief
+```
+
+在 psql 中执行建表文件，路径替换为本机实际项目路径：
+
+```text
+\i 'D:/JavaCode/release-breif/sql/schema.sql'
+```
+
+检查表是否创建成功：
+
+```text
+\d github_release
+```
+
+在 IDEA 的相关运行配置中设置环境变量 DB_PASSWORD。
+密码不要写入源码或提交到 Git。
+
 ## 开发记录
 
 见 PROGRESS.md，持续记录每个小目标、验证结果和遇到的问题。
