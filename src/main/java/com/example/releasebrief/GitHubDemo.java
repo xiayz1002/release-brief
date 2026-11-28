@@ -1,3 +1,5 @@
+package com.example.releasebrief;
+
 import com.google.gson.JsonParseException;
 
 import java.io.IOException;

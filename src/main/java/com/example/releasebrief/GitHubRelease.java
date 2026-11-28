@@ -1,3 +1,5 @@
+package com.example.releasebrief;
+
 public class GitHubRelease {
     private Long id;
     private String tag_name;

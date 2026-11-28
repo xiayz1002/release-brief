@@ -1,3 +1,5 @@
+package com.example.releasebrief;
+
 import java.util.ArrayList;
 import java.util.List;
 

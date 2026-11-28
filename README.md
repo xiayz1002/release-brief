@@ -20,12 +20,14 @@ Java 21、Maven、Gson、GitHub REST API。
 
 1. 安装 JDK 21，用 IntelliJ IDEA 打开项目。
 2. 将 pom.xml 加载为 Maven 项目，等待依赖下载。
-3. 运行 src/main/java/Main.java：读取项目根目录的 releases.json。
-4. 运行 src/main/java/GitHubDemo.java：获取 GitHub 上的真实 Release。
+3. 运行 src/main/java/com/example/releasebrief/Main.java：读取项目根目录的 releases.json。
+4. 运行 src/main/java/com/example/releasebrief/GitHubDemo.java：获取 GitHub 上的真实 Release。
 
 本地文件示例的工作目录应为项目根目录。网络示例需要能够访问 api.github.com。
 
 默认请求仓库为 spring-projects/spring-ai，可在 GitHubDemo 的程序参数中填写 google/gson 等 owner/repo 来指定仓库。每次只请求一页、最多三条 Release，因此筛选后可能没有正式版本。
+
+业务类和测试类统一位于 `com.example.releasebrief` 包。测试目录为 `src/test/java/com/example/releasebrief/`。旧的 IDEA 运行配置若仍使用默认包类名，请改为完整类名，例如 `com.example.releasebrief.Main`、`com.example.releasebrief.GitHubDemo`、`com.example.releasebrief.DatabaseFindDemo` 或 `com.example.releasebrief.DatabaseInsertDemo`。
 
 ## 代码结构
 

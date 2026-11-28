@@ -1,3 +1,5 @@
+package com.example.releasebrief;
+
 public class Release {
     private final String repository;
     private final String version;
