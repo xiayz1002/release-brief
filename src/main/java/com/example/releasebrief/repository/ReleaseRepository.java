@@ -1,4 +1,6 @@
-package com.example.releasebrief;
+package com.example.releasebrief.repository;
+
+import com.example.releasebrief.model.Release;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -8,7 +10,11 @@ import java.sql.Types;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import org.springframework.stereotype.Repository;
+import java.util.Optional;
 
+
+@Repository
 public class ReleaseRepository {
 
     public int insertRelease(Connection connection, Release release)
@@ -58,6 +64,54 @@ public class ReleaseRepository {
             }
 
             return statement.executeUpdate();
+        }
+    }
+    // 根据仓库名和 GitHub Release ID，精确查询一个版本
+    public Optional<Release> findByRepositoryAndExternalId(
+            Connection connection,
+            String repository,
+            long externalId
+    ) throws SQLException {
+
+        String sql = """
+            SELECT repository, external_id, version, description,
+                   prerelease, html_url, published_at
+            FROM github_release
+            WHERE repository = ?
+              AND external_id = ?
+            """;
+
+        try (PreparedStatement statement =
+                     connection.prepareStatement(sql)) {
+
+            statement.setString(1, repository);
+            statement.setLong(2, externalId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                if (!resultSet.next()) {
+                    return Optional.empty();
+                }
+
+                OffsetDateTime publishedAt = resultSet.getObject(
+                        "published_at",
+                        OffsetDateTime.class
+                );
+
+                Release release = new Release(
+                        resultSet.getString("repository"),
+                        resultSet.getString("version"),
+                        resultSet.getString("description"),
+                        resultSet.getBoolean("prerelease"),
+                        resultSet.getLong("external_id"),
+                        resultSet.getString("html_url"),
+                        publishedAt == null
+                                ? null
+                                : publishedAt.toInstant().toString()
+                );
+
+                return Optional.of(release);
+            }
         }
     }
 

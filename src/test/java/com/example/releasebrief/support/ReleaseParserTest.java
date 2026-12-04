@@ -1,4 +1,6 @@
-package com.example.releasebrief;
+package com.example.releasebrief.support;
+
+import com.example.releasebrief.model.Release;
 
 import com.google.gson.JsonParseException;
 import org.junit.jupiter.api.Test;

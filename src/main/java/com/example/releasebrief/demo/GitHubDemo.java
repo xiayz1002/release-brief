@@ -1,4 +1,10 @@
-package com.example.releasebrief;
+package com.example.releasebrief.demo;
+
+import com.example.releasebrief.client.GitHubReleaseClient;
+import com.example.releasebrief.model.Release;
+import com.example.releasebrief.repository.ReleaseRepository;
+import com.example.releasebrief.support.ReleaseFilter;
+import com.example.releasebrief.support.ReleaseParser;
 
 import com.google.gson.JsonParseException;
 

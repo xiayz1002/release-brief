@@ -1,4 +1,4 @@
-package com.example.releasebrief;
+package com.example.releasebrief.model;
 
 public class Release {
     private final String repository;

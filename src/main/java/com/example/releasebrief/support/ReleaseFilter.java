@@ -1,4 +1,6 @@
-package com.example.releasebrief;
+package com.example.releasebrief.support;
+
+import com.example.releasebrief.model.Release;
 
 import java.util.ArrayList;
 import java.util.List;

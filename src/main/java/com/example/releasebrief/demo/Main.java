@@ -1,4 +1,6 @@
-package com.example.releasebrief;
+package com.example.releasebrief.demo;
+
+import com.example.releasebrief.model.Release;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;

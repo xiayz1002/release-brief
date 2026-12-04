@@ -1,4 +1,4 @@
-package com.example.releasebrief;
+package com.example.releasebrief.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

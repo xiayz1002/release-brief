@@ -1,4 +1,8 @@
-package com.example.releasebrief;
+package com.example.releasebrief.service;
+
+import com.example.releasebrief.model.Release;
+import com.example.releasebrief.repository.ReleaseRepository;
+import com.example.releasebrief.support.ReleaseFilter;
 
 import org.springframework.stereotype.Service;
 
@@ -11,12 +15,14 @@ import java.util.List;
 public class ReleaseService {
 
     private final DataSource dataSource;
+    private final ReleaseRepository releaseRepository;
 
-    private final ReleaseRepository releaseRepository =
-            new ReleaseRepository();
-
-    public ReleaseService(DataSource dataSource) {
+    public ReleaseService(
+            DataSource dataSource,
+            ReleaseRepository releaseRepository
+    ) {
         this.dataSource = dataSource;
+        this.releaseRepository = releaseRepository;
     }
 
     public List<Release> findStableReleases(String repository)

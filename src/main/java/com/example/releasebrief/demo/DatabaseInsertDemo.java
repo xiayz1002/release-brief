@@ -1,4 +1,6 @@
-package com.example.releasebrief;
+package com.example.releasebrief.demo;
+
+import com.example.releasebrief.model.Release;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

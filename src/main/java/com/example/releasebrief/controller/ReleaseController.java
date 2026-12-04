@@ -1,4 +1,7 @@
-package com.example.releasebrief;
+package com.example.releasebrief.controller;
+
+import com.example.releasebrief.model.Release;
+import com.example.releasebrief.service.ReleaseService;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

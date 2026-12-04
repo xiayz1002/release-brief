@@ -1,4 +1,7 @@
-package com.example.releasebrief;
+package com.example.releasebrief.support;
+
+import com.example.releasebrief.model.GitHubRelease;
+import com.example.releasebrief.model.Release;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;

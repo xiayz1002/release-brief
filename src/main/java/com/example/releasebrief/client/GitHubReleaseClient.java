@@ -1,4 +1,4 @@
-package com.example.releasebrief;
+package com.example.releasebrief.client;
 
 import java.io.IOException;
 import java.net.URI;
@@ -7,8 +7,11 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import org.springframework.stereotype.Component;
 
+@Component
 public class GitHubReleaseClient {
+
 
     public String fetchReleases(String repository)
             throws IOException, InterruptedException {
